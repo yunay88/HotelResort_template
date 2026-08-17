@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   SHADY — Design Tokens
+   Warm ivory base · deep lake-forest primary ·
+   muted brass accent · charcoal ink
+   ============================================ */
+
+@layer base {
+  :root {
+    /* Page */
+    --background: 40 33% 97%; /* warm ivory #FAF8F4 */
+    --foreground: 40 8% 12%; /* warm charcoal #211F1C */
+
+    /* Brand */
+    --primary: 168 28% 17%; /* deep lake-forest green #1F3833 */
+    --primary-foreground: 40 33% 97%;
+
+    /* Luxury accent — use sparingly (<10% of any screen) */
+    --accent: 38 36% 54%; /* muted brass #B9975B */
+    --accent-foreground: 40 8% 12%;
+
+    /* Soft surfaces */
+    --muted: 40 20% 92%; /* soft sand #F0EDE6 */
+    --muted-foreground: 40 6% 40%;
+
+    --card: 40 33% 99%;
+    --card-foreground: 40 8% 12%;
+
+    /* Dark sections (testimonials, footer) */
+    --dark: 168 25% 10%; /* near-black green #131F1C */
+    --dark-foreground: 40 25% 92%;
+
+    /* Lines & inputs */
+    --border: 40 12% 85%;
+    --input: 40 12% 80%;
+    --ring: 38 36% 54%;
+
+    /* Feedback */
+    --destructive: 8 55% 48%;
+    --destructive-foreground: 40 33% 97%;
+
+    --radius: 0.125rem; /* sharp, editorial corners */
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.3);
+  }
+
+  /* Visible, branded focus ring — never remove focus */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Eyebrow label — the small uppercase line above headings */
+  .eyebrow {
+    @apply font-sans text-eyebrow uppercase text-accent font-medium;
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
